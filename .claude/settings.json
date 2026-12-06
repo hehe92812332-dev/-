@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd trading && python3 tickbot.py)",
+      "Bash(cd trading && python3 tickbot.py *)",
+      "Bash(python3 tickbot.py)",
+      "Bash(python3 tickbot.py *)",
+      "Bash(pgrep -f tickbot.py)",
+      "Bash(pkill -f tickbot.py)",
+      "Bash(curl -s \"https://query1.finance.yahoo.com/v8/finance/chart/*)",
+      "Bash(curl -s \"https://stooq.com/q/l/*)",
+      "mcp__claude-code-remote__update_trigger"
+    ]
+  }
+}
