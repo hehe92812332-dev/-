@@ -5,5 +5,6 @@
   "positions": [],
   "realized_pnl": 0.0,
   "trade_count": 0,
-  "execution_mode": "tickbot: 초 단위 현재가로 가상 체결"
+  "execution_mode": "tickbot: 초 단위 현재가로 가상 체결",
+  "pending_orders_location": "rules.json (대기 주문·조건부 진입·손절/익절 조정은 rules.json에 있음)"
 }
