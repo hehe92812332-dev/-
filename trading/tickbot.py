@@ -16,6 +16,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, time as dtime
 from zoneinfo import ZoneInfo
 
+from newswatch import NewsWatch
+
 ET = ZoneInfo("America/New_York")
 BASE = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(BASE, *a)
@@ -140,8 +142,9 @@ def round_trips_today(pf, sym):
     return pf.get("traded_today", {}).get(today, []).count(f"{sym}:sell")
 
 
-def apply_rules(pf, rules, px, state):
+def apply_rules(pf, rules, px, state, news=None):
     eq = equity(pf, px)
+    risk_off = bool(news and news.risk_off())
     # 1) 대기 주문 (장 시작 후 첫 가격으로 체결)
     for o in rules.get("pending_orders", []):
         if o.get("done") or o["id"] in state["done"]:
@@ -154,6 +157,8 @@ def apply_rules(pf, rules, px, state):
         if lim and ((o["side"] == "buy" and price > lim) or (o["side"] == "sell" and price < lim)):
             continue
         ok = False
+        if o["side"] == "buy" and risk_off:
+            continue  # 거시 악재 뉴스 직후 15분은 신규 매수 보류
         if o["side"] == "buy":
             usd = min(o["notional_usd"], MAX_POSITION_PCT * eq, pf["cash"] - MIN_CASH_PCT * eq)
             ok = fill(pf, o["symbol"], "buy", price, usd=usd, reason=o.get("thesis", ""), rule_id=o["id"])
@@ -167,6 +172,18 @@ def apply_rules(pf, rules, px, state):
                     pos["stop_price"] = round(pos["avg_price"] * (1 + o["stop_loss_pct"] / 100), 4)
                 if "take_profit_pct" in o:
                     pos["take_price"] = round(pos["avg_price"] * (1 + o["take_profit_pct"] / 100), 4)
+    # 1.5) 뉴스 경보: 보유 종목 강한 악재 → 손절선을 현재가 -2%까지 좁힘 (방어만, 자동 매수 없음)
+    if news:
+        for sym, sc, title in news.pop_alerts():
+            if sym == "MACRO":
+                log(f"거시 위험 뉴스 → 15분 신규 매수 보류: {title}")
+                continue
+            pos = find_pos(pf, sym)
+            if pos and sym in px:
+                new_stop = round(px[sym] * 0.98, 4)
+                if new_stop > (pos.get("stop_price") or 0):
+                    pos["stop_price"] = new_stop
+                    log(f"{sym} 악재 뉴스(점수 {sc}) → 손절선 {new_stop}로 상향: {title}")
     # 2) 보유 종목 손절/익절 (rules.json 의 overrides 가 우선)
     ov = rules.get("position_overrides", {})
     for pos in list(pf["positions"]):
@@ -185,7 +202,7 @@ def apply_rules(pf, rules, px, state):
             continue
         price = px[c["symbol"]]
         hit = ("price_below" in c and price <= c["price_below"]) or ("price_above" in c and price >= c["price_above"])
-        if not hit or round_trips_today(pf, c["symbol"]) >= 1:
+        if not hit or risk_off or round_trips_today(pf, c["symbol"]) >= 1:
             continue
         usd = min(c["notional_usd"], MAX_POSITION_PCT * eq, pf["cash"] - MIN_CASH_PCT * eq)
         if fill(pf, c["symbol"], "buy", price, usd=usd, reason=c.get("thesis", "조건 진입"), rule_id=c["id"]):
@@ -206,6 +223,7 @@ def main():
     ap.add_argument("--interval", type=float, default=1.0)
     ap.add_argument("--simulate", action="store_true", help="가짜 가격으로 로직 점검 (장 시간 무시)")
     ap.add_argument("--max-seconds", type=float, default=None)
+    ap.add_argument("--no-news", action="store_true", help="뉴스 수집 끄기")
     a = ap.parse_args()
 
     feed = Feed(a.simulate)
@@ -213,6 +231,14 @@ def main():
     start = time.time()
     last_minute = None
     log(f"tickbot 시작 (간격 {a.interval}s, simulate={a.simulate})")
+    news = None
+    if not a.simulate and not a.no_news:
+        news = NewsWatch(BASE, log)
+        r0, p0 = load(P("rules.json"), {}), load(P("portfolio.json"), {})
+        news.set_symbols(sorted({o["symbol"] for o in r0.get("pending_orders", [])}
+                                | {p["symbol"] for p in p0.get("positions", [])}
+                                | set(r0.get("watchlist", []))))
+        news.start()
     while True:
         if a.max_seconds and time.time() - start > a.max_seconds:
             break
@@ -229,9 +255,11 @@ def main():
                       | {p["symbol"] for p in pf.get("positions", [])}
                       | {c["symbol"] for c in rules.get("conditional_entries", [])}
                       | set(rules.get("watchlist", [])) | {"SPY"})
+        if news:
+            news.set_symbols(syms)
         px = feed.prices(syms)
         if px:
-            apply_rules(pf, rules, px, state)
+            apply_rules(pf, rules, px, state, news)
             pf["last_tick"] = {"time": now.isoformat(timespec="seconds"), "equity": round(equity(pf, px), 2)}
             save(P("portfolio.json"), pf)
             save(P("tickbot_state.json"), {"done": sorted(state["done"])})
