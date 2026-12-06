@@ -1,0 +1,48 @@
+{
+  "_설명": "Claude만 이 파일을 수정. tickbot이 매 루프마다 읽어 적용. portfolio.json은 tickbot만 수정.",
+  "pending_orders": [
+    {
+      "id": "D1-1",
+      "created": "2026-12-06",
+      "execute_on": "2026-12-07",
+      "side": "buy",
+      "symbol": "XOM",
+      "type": "market_intraday",
+      "notional_usd": 125.0,
+      "stop_loss_pct": -5.0,
+      "take_profit_pct": 10.0,
+      "thesis": "에너지 섹터 주간 1위급 강세, WTI 80달러대 지정학 지지, 44년 연속 배당 인상, 2027년 200억달러 자사주 매입. 연준 긴축·기술주 매도 국면의 방어 + 인플레 헤지."
+    },
+    {
+      "id": "D1-2",
+      "created": "2026-12-06",
+      "execute_on": "2026-12-07",
+      "side": "buy",
+      "symbol": "XLV",
+      "type": "market_intraday",
+      "notional_usd": 100.0,
+      "stop_loss_pct": -4.0,
+      "take_profit_pct": 8.0,
+      "thesis": "12/4 기술주 급락일 헬스케어 +1.57%로 방어 자금 유입, 연초 대비 +19%. 금리 인상·고용 둔화 국면에서 경기 방어 섹터."
+    },
+    {
+      "id": "D1-3",
+      "created": "2026-12-06",
+      "execute_on": "2026-12-07",
+      "side": "buy",
+      "symbol": "NVDA",
+      "type": "market_intraday",
+      "notional_usd": 75.0,
+      "stop_loss_pct": -7.0,
+      "take_profit_pct": 12.0,
+      "thesis": "OpenAI 매출 부진 보도로 하루 -7.8%. 선행 PER 약 10배로 5년 평균(35배) 대비 크게 하락. 블랙록 13F 최대 보유 종목, 스테이트스트리트 Q3 1,529만주 추가. 과매도 반등 노림, 단 FOMC·브로드컴 실적 전이라 소액·손절 엄격."
+    }
+  ],
+  "position_overrides": {},
+  "conditional_entries": [],
+  "watchlist": [
+    "AVGO",
+    "JPM",
+    "LLY"
+  ]
+}

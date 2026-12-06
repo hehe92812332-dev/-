@@ -1,0 +1,4 @@
+ticks/
+logs/
+tickbot_state.json
+*.tmp
