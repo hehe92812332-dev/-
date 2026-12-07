@@ -89,7 +89,7 @@ class Feed:
 def log(msg):
     line = f"{datetime.now(ET):%Y-%m-%d %H:%M:%S} {msg}"
     print(line, flush=True)
-    append_csv(P("logs", f"{datetime.now(ET):%Y-%m-%d}.log.csv"), ["log"], [line])
+    append_csv(P("live", "logs", f"{datetime.now(ET):%Y-%m-%d}.log.csv"), ["log"], [line])
 
 
 def equity(pf, px):
@@ -260,16 +260,20 @@ def main():
         px = feed.prices(syms)
         if px:
             apply_rules(pf, rules, px, state, news)
+            before = json.dumps({k: v for k, v in load(P("portfolio.json"), {}).items() if k != "last_tick"}, sort_keys=True)
+            pf.pop("last_tick", None)
+            if json.dumps(pf, sort_keys=True) != before:
+                save(P("portfolio.json"), pf)
             pf["last_tick"] = {"time": now.isoformat(timespec="seconds"), "equity": round(equity(pf, px), 2)}
-            save(P("portfolio.json"), pf)
             save(P("tickbot_state.json"), {"done": sorted(state["done"])})
+            save(P("live", "status.json"), pf["last_tick"])
             day = now.strftime("%Y-%m-%d")
             for s, v in px.items():
-                append_csv(P("ticks", f"{day}.csv"), ["time_et", "symbol", "price"],
+                append_csv(P("live", "ticks", f"{day}.csv"), ["time_et", "symbol", "price"],
                            [now.isoformat(timespec="seconds"), s, v])
             if now.strftime("%H:%M") != last_minute:
                 last_minute = now.strftime("%H:%M")
-                append_csv(P("minute", f"{day}.csv"), ["time_et", "equity", "cash"] + syms,
+                append_csv(P("live", "minute", f"{day}.csv"), ["time_et", "equity", "cash"] + syms,
                            [last_minute, pf["last_tick"]["equity"], round(pf["cash"], 2)] + [px.get(s, "") for s in syms])
         time.sleep(a.interval + feed.backoff)
 

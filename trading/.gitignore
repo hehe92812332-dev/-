@@ -1,5 +1,3 @@
-ticks/
-logs/
-tickbot_state.json
 *.tmp
 __pycache__/
+live/

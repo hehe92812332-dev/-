@@ -1,0 +1,14 @@
+log
+"2026-12-07 09:25:43 tickbot 시작 (간격 1.0s, simulate=False)"
+2026-12-07 09:25:50 뉴스 수집 시작 (피드 17개 성공)
+2026-12-07 09:28:08 뉴스 수집 실패 google:MACRO: The read operation timed out
+2026-12-07 09:29:16 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+"2026-12-07 09:30:04 체결 buy XOM 0.770179주 @ 162.3 — 에너지 섹터 주간 1위급 강세, WTI 80달러대 지정학 지지, 44년 연속 배당 인상, 2027년 200억달러 자사주 매입. 연준 긴축·기술주 매도 국면의 방어 + 인플레 헤지."
+"2026-12-07 09:30:04 체결 buy XLV 0.536423주 @ 186.42 — 12/4 기술주 급락일 헬스케어 +1.57%로 방어 자금 유입, 연초 대비 +19%. 금리 인상·고용 둔화 국면에서 경기 방어 섹터."
+"2026-12-07 09:30:33 tickbot 시작 (간격 1.0s, simulate=False)"
+2026-12-07 09:30:39 뉴스 수집 시작 (피드 17개 성공)
+"2026-12-07 09:31:31 tickbot 시작 (간격 1.0s, simulate=False)"
+2026-12-07 09:31:33 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-07 09:31:36 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-07 09:31:37 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-07 09:31:37 뉴스 수집 시작 (피드 14개 성공)

@@ -87,7 +87,7 @@ class NewsWatch:
         self.seen.add(key)
         s, risk = score(title)
         now = datetime.now(ET)
-        path = os.path.join(self.base, "news", f"{now:%Y-%m-%d}.csv")
+        path = os.path.join(self.base, "live", "news", f"{now:%Y-%m-%d}.csv")
         new = not os.path.exists(path)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "a", newline="") as f:

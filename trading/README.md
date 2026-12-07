@@ -14,14 +14,14 @@
 ## 체결 방식 (초 단위 가격, tickbot)
 - `tickbot.py`가 장중(뉴욕 9:30~16:00) **매초** Yahoo Finance 현재가를 받아 그 가격으로 가상 체결한다.
   - `rules.json`(Claude가 작성): 대기 주문, 손절/익절 조정(`position_overrides`), 조건부 진입(`conditional_entries`), 관심 종목.
-  - `portfolio.json`·`trades.csv`: tickbot만 기록. 1분 요약은 `minute/`, 초 단위 원본은 `ticks/`(git 제외).
+  - `portfolio.json`·`trades.csv`: tickbot만 기록. 실시간 기록은 `live/`(git 제외: ticks·minute·news·logs·status.json), 커밋 직전 `./snapshot.sh`로 `data/`(minute·news·logs)에 복사해 저장소에 남긴다. `portfolio.json`은 체결·손절선 변경 때만 갱신.
 - Claude는 장중 매시 45분에 뉴스·재무·13F를 검토해 `rules.json`을 고치고, tickbot이 살아 있는지 확인·재시작한다.
 - 시세 사이트 접속이 막히면 웹 검색 가격으로 1시간 단위 수동 체결로 대체(그날 일지에 명시).
 - 소수점 주식, 수수료 0, 공매도·옵션·레버리지 금지. 한 종목 하루 왕복 매매 최대 1회.
 - 마감 후(17:10) 종가 평가 → 수익률 → 일지 → 학습 → 다음 날 `rules.json` 작성.
 
 ## 실시간 뉴스 수집 (newswatch.py, tickbot 안에서 동작)
-- 60초마다 RSS 수집 → `news/YYYY-MM-DD.csv` (수집 시각, 종목/거시, 출처, 점수, 거시위험 여부, 제목, 링크).
+- 60초마다 RSS 수집 → `live/news/YYYY-MM-DD.csv` (커밋 시 `data/news/`) (수집 시각, 종목/거시, 출처, 점수, 거시위험 여부, 제목, 링크).
   - 종목: Yahoo Finance 종목 헤드라인 / 거시·정치: Google News(연준·CPI·금리·관세·셧다운·전쟁·유가·중국 등) / 연준 보도자료.
 - 봇의 자동 대응은 **방어만**: 보유 종목 강한 악재(점수 ≤ -2) → 손절선을 현재가 -2%로 상향, 거시 위험 헤드라인 → 15분간 신규 매수 보류.
 - 뉴스만 보고 자동 매수하지 않음. 해석과 매매 판단은 Claude가 매시간 수집 뉴스 + 웹 검색으로 하고 `rules.json`에 반영.
