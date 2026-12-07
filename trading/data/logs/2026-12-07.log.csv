@@ -18,3 +18,10 @@ log
 2026-12-07 09:52:43 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
 2026-12-07 10:19:51 가격 실패 XLV: The read operation timed out (대기 2s)
 2026-12-07 10:24:25 뉴스 수집 실패 google:MACRO: The read operation timed out
+2026-12-07 10:34:56 뉴스 수집 실패 fed:MACRO: HTTP Error 404: Not Found
+2026-12-07 10:50:37 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-07 11:01:03 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-07 11:01:05 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-07 11:01:07 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-07 11:07:41 가격 실패 LLY: The read operation timed out (대기 2s)
+2026-12-07 11:16:46 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
