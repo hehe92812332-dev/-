@@ -41,3 +41,5 @@ log
 2026-12-07 13:02:29 가격 실패 XLV: The read operation timed out (대기 4s)
 2026-12-07 13:03:08 가격 실패 AVGO: The read operation timed out (대기 2s)
 2026-12-07 13:04:00 가격 실패 AVGO: The read operation timed out (대기 2s)
+"2026-12-07 15:25:29 tickbot 시작 (간격 1.0s, simulate=False)"
+2026-12-07 15:25:36 뉴스 수집 시작 (피드 17개 성공)
