@@ -1,2 +1,3 @@
 date,equity_usd,cash_usd,daily_return_pct,cumulative_return_pct,spy_daily_return_pct,note
 2026-12-06,500.00,500.00,0.00,0.00,,시작 (주문 대기)
+2026-12-07,499.14,275.00,-0.17,-0.17,-1.02,XOM 161.995 / XLV 185.26 (tickbot 15:59 마지막 분봉). SPY는 S&P500 지수 -1.02%(AP 종가표) 사용. 시장 대비 +0.85%p
