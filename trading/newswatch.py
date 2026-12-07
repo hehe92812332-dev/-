@@ -65,6 +65,8 @@ class NewsWatch:
         self.symbols = []
         self.risk_off_until = 0.0
         self.ok = None
+        self.last_macro = 0.0
+        self.macro_every = 300  # Google News 요청 과다(429) 방지: 거시 뉴스는 5분 간격
 
     def set_symbols(self, syms):
         with self.lock:
@@ -109,10 +111,14 @@ class NewsWatch:
             syms = list(self.symbols)
         feeds = [(s, "yahoo", "https://feeds.finance.yahoo.com/rss/2.0/headline?" +
                   urllib.parse.urlencode({"s": s, "region": "US", "lang": "en-US"})) for s in syms]
-        feeds += [("MACRO", "google", "https://news.google.com/rss/search?" +
+        do_macro = time.time() - self.last_macro >= self.macro_every
+        if do_macro:
+            self.last_macro = time.time()
+        feeds += [] if not do_macro else [("MACRO", "google", "https://news.google.com/rss/search?" +
                    urllib.parse.urlencode({"q": q + " when:1d", "hl": "en-US", "gl": "US", "ceid": "US:en"}))
                   for q in MACRO_QUERIES]
-        feeds.append(("MACRO", "fed", FED_RSS))
+        if do_macro:
+            feeds.append(("MACRO", "fed", FED_RSS))
         for topic, src, url in feeds:
             try:
                 for title, link, pub in parse_rss(_fetch(url)):

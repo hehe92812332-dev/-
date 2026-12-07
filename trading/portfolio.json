@@ -1,10 +1,37 @@
 {
   "start_date": "2026-12-07",
   "starting_capital": 500.0,
-  "cash": 500.0,
-  "positions": [],
+  "cash": 274.9999,
+  "positions": [
+    {
+      "symbol": "XOM",
+      "shares": 0.770179,
+      "avg_price": 162.3,
+      "opened": "2026-12-07T09:30:04-05:00",
+      "stop_price": 154.185,
+      "take_price": 178.53
+    },
+    {
+      "symbol": "XLV",
+      "shares": 0.536423,
+      "avg_price": 186.42,
+      "opened": "2026-12-07T09:30:04-05:00",
+      "stop_price": 178.9632,
+      "take_price": 201.3336
+    }
+  ],
   "realized_pnl": 0.0,
-  "trade_count": 0,
+  "trade_count": 2,
   "execution_mode": "tickbot: 초 단위 현재가로 가상 체결",
-  "pending_orders_location": "rules.json (대기 주문·조건부 진입·손절/익절 조정은 rules.json에 있음)"
+  "pending_orders_location": "rules.json (대기 주문·조건부 진입·손절/익절 조정은 rules.json에 있음)",
+  "traded_today": {
+    "2026-12-07": [
+      "XOM:buy",
+      "XLV:buy"
+    ]
+  },
+  "last_tick": {
+    "time": "2026-12-07T09:30:43-05:00",
+    "equity": 500.82
+  }
 }
