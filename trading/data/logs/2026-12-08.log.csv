@@ -11,3 +11,11 @@ log
 2026-12-08 10:07:35 거시 위험 뉴스 → 15분 신규 매수 보류: Trump Threatens Ukraine Aid Cuts If US Government Shuts Down - Bloomberg
 "2026-12-08 10:12:53 거시 위험 뉴스 → 15분 신규 매수 보류: Pentagon preps ‘serious’ plan to cut Ukraine aid, pull nearly all troops from Europe if government shuts down - Fox News"
 2026-12-08 10:18:09 거시 위험 뉴스 → 15분 신규 매수 보류: President Trump warns of troop removal from around world if government shuts down - KREM
+"2026-12-08 10:33:58 거시 위험 뉴스 → 15분 신규 매수 보류: Trump threatens to pull troops, cut foreign aid if government shuts down - Fox Business"
+2026-12-08 10:39:17 뉴스 수집 실패 google:MACRO: HTTP Error 503: Service Unavailable
+2026-12-08 10:49:45 체결 buy JPM 0.162356주 @ 307.965 — FOMC(12/9)에서 0.25%p 인상이 거의 확실시 → 은행 순이자마진에 우호적인 유일한 대형 섹터. 12/7 종가 약 314.6로 지수 -1% 날에도 버팀. 미국 최대 은행·자본비율 여유·꾸준한 배당. 탑5 운용사 모두 상위 보유 종목. 단 셧다운(12/11)·경기 둔화 시 대손 우려가 있어 추격 매수하지 않고 -2% 눌림(308 이하)에서만 소액 진입.
+2026-12-08 10:56:11 가격 실패 LLY: <urlopen error _ssl.c:1018: The handshake operation timed out> (대기 2s)
+2026-12-08 11:21:18 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-08 11:21:19 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+"2026-12-08 11:25:30 tickbot 시작 (간격 1.0s, simulate=False)"
+2026-12-08 11:25:38 뉴스 수집 시작 (피드 17개 성공)

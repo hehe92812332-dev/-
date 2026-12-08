@@ -1,7 +1,7 @@
 {
   "start_date": "2026-12-07",
   "starting_capital": 500.0,
-  "cash": 274.9999,
+  "cash": 224.9999,
   "positions": [
     {
       "symbol": "XOM",
@@ -18,20 +18,27 @@
       "opened": "2026-12-07T09:30:04-05:00",
       "stop_price": 178.9632,
       "take_price": 201.3336
+    },
+    {
+      "symbol": "JPM",
+      "shares": 0.162356,
+      "avg_price": 307.965,
+      "opened": "2026-12-08T10:49:45-05:00",
+      "stop_price": 295.6464,
+      "take_price": 332.6022
     }
   ],
   "realized_pnl": 0.0,
-  "trade_count": 2,
+  "trade_count": 3,
   "execution_mode": "tickbot: 초 단위 현재가로 가상 체결",
   "pending_orders_location": "rules.json (대기 주문·조건부 진입·손절/익절 조정은 rules.json에 있음)",
   "traded_today": {
     "2026-12-07": [
       "XOM:buy",
       "XLV:buy"
+    ],
+    "2026-12-08": [
+      "JPM:buy"
     ]
-  },
-  "last_tick": {
-    "time": "2026-12-07T09:31:21-05:00",
-    "equity": 500.79
   }
 }
