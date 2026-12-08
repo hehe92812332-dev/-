@@ -31,3 +31,6 @@ log
 2026-12-08 13:21:38 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
 "2026-12-08 14:25:32 tickbot 시작 (간격 1.0s, simulate=False)"
 2026-12-08 14:25:40 뉴스 수집 시작 (피드 17개 성공)
+2026-12-08 14:41:26 뉴스 수집 실패 google:MACRO: The read operation timed out
+2026-12-08 14:41:29 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-08 14:57:15 뉴스 수집 실패 google:MACRO: The read operation timed out
