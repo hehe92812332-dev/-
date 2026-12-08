@@ -31,7 +31,7 @@ POS = ["upgrade", "raises guidance", "beats", "beat ", "record revenue", "buybac
        "approval", "approved", "partnership", "raises dividend", "price target raised"]
 # 12/7 교훈: 단어 하나("invasion")는 무관한 기사에도 걸림 → 시장 충격을 뜻하는 구체적 구문만 사용
 MACRO_RISK = ["emergency rate", "emergency meeting", "50 basis", "half-point hike", "shutdown begins",
-              "government shuts down", "invades", "launches invasion", "missile strike", "nuclear strike",
+              "government has shut down", "shutdown has begun", "invades", "launches invasion", "missile strike", "nuclear strike",
               "nuclear test", "debt default", "circuit breaker", "flash crash", "bank failure",
               "hotter-than-expected", "hotter than expected", "trading halted"]
 
@@ -60,7 +60,8 @@ def _has(t, w):
 def score(title):
     t = title.lower()
     s = sum(1 for w in POS if _has(t, w)) - sum(1 for w in NEG if _has(t, w))
-    risk = any(_has(t, w) for w in MACRO_RISK)
+    # 12/8 교훈: "if government shuts down" 같은 조건문·경고는 실제 사건이 아님
+    risk = any(_has(t, w) for w in MACRO_RISK) and not re.search(r"\b(if|threatens?|warns?|could|may)\b", t)
     return s, risk
 
 

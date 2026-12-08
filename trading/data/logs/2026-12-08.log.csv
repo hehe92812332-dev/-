@@ -1,3 +1,13 @@
 log
 "2026-12-08 09:25:25 tickbot 시작 (간격 1.0s, simulate=False)"
 2026-12-08 09:25:34 뉴스 수집 시작 (피드 17개 성공)
+2026-12-08 09:36:00 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-08 09:36:02 거시 위험 뉴스 → 15분 신규 매수 보류: Trump threatens removal of US troops from around the world if government shuts down - ABC30 Fresno
+2026-12-08 09:36:02 거시 위험 뉴스 → 15분 신규 매수 보류: Trump threatens removal of US troops from around the world if government shuts down - 6abc Philadelphia
+2026-12-08 09:51:41 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-08 09:51:52 뉴스 수집 실패 google:MACRO: HTTP Error 503: Service Unavailable
+2026-12-08 10:02:18 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-08 10:02:19 거시 위험 뉴스 → 15분 신규 매수 보류: Hegseth readies memo to suspend all Ukraine support if government shuts down - WFLA
+2026-12-08 10:07:35 거시 위험 뉴스 → 15분 신규 매수 보류: Trump Threatens Ukraine Aid Cuts If US Government Shuts Down - Bloomberg
+"2026-12-08 10:12:53 거시 위험 뉴스 → 15분 신규 매수 보류: Pentagon preps ‘serious’ plan to cut Ukraine aid, pull nearly all troops from Europe if government shuts down - Fox News"
+2026-12-08 10:18:09 거시 위험 뉴스 → 15분 신규 매수 보류: President Trump warns of troop removal from around world if government shuts down - KREM
