@@ -202,6 +202,10 @@ def apply_rules(pf, rules, px, state, news=None):
             continue
         price = px[c["symbol"]]
         hit = ("price_below" in c and price <= c["price_below"]) or ("price_above" in c and price >= c["price_above"])
+        # lessons ❌1: 개장 직후(기본 09:45 전)에는 조건부 신규 매수도 하지 않음
+        nb = c.get("not_before", "09:45")
+        if datetime.now(ET).strftime("%H:%M") < nb:
+            continue
         if not hit or risk_off or round_trips_today(pf, c["symbol"]) >= 1:
             continue
         usd = min(c["notional_usd"], MAX_POSITION_PCT * eq, pf["cash"] - MIN_CASH_PCT * eq)
@@ -225,6 +229,18 @@ def main():
     ap.add_argument("--max-seconds", type=float, default=None)
     ap.add_argument("--no-news", action="store_true", help="뉴스 수집 끄기")
     a = ap.parse_args()
+
+    if a.simulate:
+        # 12/9 사고: 시뮬레이션이 실제 장부(portfolio.json·trades.csv)에 가짜 체결을 씀.
+        # 시뮬레이션은 항상 임시 복사본 폴더에서만 실행한다.
+        import shutil, tempfile
+        global BASE
+        sim = tempfile.mkdtemp(prefix="tickbot-sim-")
+        for f in ("portfolio.json", "rules.json", "tickbot_state.json", "trades.csv"):
+            if os.path.exists(P(f)):
+                shutil.copy(P(f), os.path.join(sim, f))
+        BASE = sim
+        print(f"[simulate] 임시 폴더에서 실행: {sim}")
 
     feed = Feed(a.simulate)
     state = {"done": set(load(P("tickbot_state.json"), {}).get("done", []))}
