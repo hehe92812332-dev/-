@@ -25,3 +25,5 @@ log
 2026-12-09 13:11:23 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
 2026-12-09 13:16:39 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
 2026-12-09 13:20:56 가격 실패 LLY: The read operation timed out (대기 2s)
+"2026-12-09 14:25:24 tickbot 시작 (간격 1.0s, simulate=False)"
+2026-12-09 14:25:32 뉴스 수집 시작 (피드 17개 성공)
