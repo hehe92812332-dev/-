@@ -7,3 +7,9 @@ log
 2026-12-09 10:02:25 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
 2026-12-09 10:02:26 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
 2026-12-09 10:02:30 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-09 10:28:52 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-09 10:31:16 가격 실패 LLY: The read operation timed out (대기 2s)
+2026-12-09 10:33:52 가격 실패 XOM: <urlopen error _ssl.c:1018: The handshake operation timed out> (대기 2s)
+2026-12-09 11:21:34 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-09 11:21:34 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-09 11:21:36 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
