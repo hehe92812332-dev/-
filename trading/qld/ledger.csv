@@ -1,0 +1,2 @@
+date,qld_close,vol20_pct,ndx_vs_ma200_pct,target_pct,qld_value_before,cash_before,action,amount_usd,qld_shares_after,cash_after,total_after,note
+2026-12-10,,,,,0,1000,start,0,0,1000,1000,가상 $1000 시작(QLD 0주·현금 $1000). 매주 금요일 종가 기준 계산·체결 가정, 비용 편도 0.3%, 현금 이자는 미반영
