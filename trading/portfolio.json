@@ -1,7 +1,7 @@
 {
   "start_date": "2026-12-07",
   "starting_capital": 500.0,
-  "cash": 224.1749,
+  "cash": 320.9763,
   "positions": [
     {
       "symbol": "XOM",
@@ -10,15 +10,6 @@
       "opened": "2026-12-07T09:30:04-05:00",
       "stop_price": 154.185,
       "take_price": 178.53,
-      "cost_adjusted": "2026-12-10 소급: 수수료 0.25%+슬리피지 0.05% 평단 반영"
-    },
-    {
-      "symbol": "XLV",
-      "shares": 0.536423,
-      "avg_price": 186.9793,
-      "opened": "2026-12-07T09:30:04-05:00",
-      "stop_price": 178.9632,
-      "take_price": 201.3336,
       "cost_adjusted": "2026-12-10 소급: 수수료 0.25%+슬리피지 0.05% 평단 반영"
     },
     {
@@ -31,8 +22,8 @@
       "cost_adjusted": "2026-12-10 소급: 수수료 0.25%+슬리피지 0.05% 평단 반영"
     }
   ],
-  "realized_pnl": 0.0,
-  "trade_count": 3,
+  "realized_pnl": -3.4986,
+  "trade_count": 4,
   "execution_mode": "tickbot: 초 단위 현재가로 가상 체결",
   "pending_orders_location": "rules.json (대기 주문·조건부 진입·손절/익절 조정은 rules.json에 있음)",
   "traded_today": {
@@ -42,7 +33,10 @@
     ],
     "2026-12-08": [
       "JPM:buy"
+    ],
+    "2026-12-10": [
+      "XLV:sell"
     ]
   },
-  "fees_paid": 0.825
+  "fees_paid": 1.0676
 }

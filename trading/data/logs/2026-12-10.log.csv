@@ -2,3 +2,11 @@ log
 "2026-12-10 09:25:31 tickbot 시작 (간격 1.0s, simulate=False)"
 2026-12-10 09:25:37 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
 2026-12-10 09:25:39 뉴스 수집 시작 (피드 16개 성공)
+2026-12-10 09:41:22 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-10 09:46:38 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-10 09:46:39 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+"2026-12-10 09:58:03 체결 sell XLV 0.536423주 @ 180.9095 (시세 181.0, 수수료 $0.24) — 손절선 181.0 도달 (실현손익 수수료 포함 -3.50$)"
+2026-12-10 10:02:28 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-10 10:02:28 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-10 10:07:36 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-10 10:07:45 뉴스 수집 실패 google:MACRO: HTTP Error 503: Service Unavailable
