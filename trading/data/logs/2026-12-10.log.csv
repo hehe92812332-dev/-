@@ -34,3 +34,9 @@ log
 2026-12-10 13:47:03 가격 실패 XOM: The read operation timed out (대기 2s)
 "2026-12-10 15:25:27 tickbot 시작 (간격 1.0s, simulate=False)"
 2026-12-10 15:25:34 뉴스 수집 시작 (피드 16개 성공)
+2026-12-10 15:29:57 가격 실패 JPM: <urlopen error _ssl.c:1018: The handshake operation timed out> (대기 2s)
+2026-12-10 15:29:57 가격 실패 NVDA: <urlopen error _ssl.c:1018: The handshake operation timed out> (대기 4s)
+2026-12-10 15:41:25 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-10 15:41:27 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-10 15:41:52 가격 실패 SPY: <urlopen error _ssl.c:1018: The handshake operation timed out> (대기 2s)
+2026-12-10 16:00:00 장 마감 — 종료

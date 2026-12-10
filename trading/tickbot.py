@@ -13,7 +13,7 @@
 """
 import argparse, csv, json, os, random, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, time as dtime
+from datetime import datetime, time as dtime, timedelta
 from zoneinfo import ZoneInfo
 
 from newswatch import NewsWatch
@@ -158,6 +158,18 @@ def round_trips_today(pf, sym):
     return pf.get("traded_today", {}).get(today, []).count(f"{sym}:sell")
 
 
+def stopped_recently(sym, days=7):
+    """lessons 📚2: 손절(STOP) 매도 후 5거래일(달력 7일) 동안 같은 종목 재진입 금지."""
+    try:
+        with open(P("trades.csv")) as f:
+            rows = list(csv.DictReader(f))
+    except FileNotFoundError:
+        return False
+    cutoff = (datetime.now(ET) - timedelta(days=days)).isoformat()
+    return any(r.get("symbol") == sym and r.get("side") == "sell" and "[STOP]" in (r.get("reason") or "")
+               and (r.get("datetime_et") or "") >= cutoff[:19] for r in rows)
+
+
 def apply_rules(pf, rules, px, state, news=None):
     eq = equity(pf, px)
     risk_off = bool(news and news.risk_off())
@@ -224,6 +236,9 @@ def apply_rules(pf, rules, px, state, news=None):
             continue
         if not hit or risk_off or round_trips_today(pf, c["symbol"]) >= 1:
             continue
+        if stopped_recently(c["symbol"]):
+            log(f"조건 진입 {c['id']} {c['symbol']} 건너뜀 — 최근 손절 종목(5거래일 재진입 금지)")
+            state["done"].add(c["id"]); continue
         usd = min(c["notional_usd"], MAX_POSITION_PCT * eq, pf["cash"] - MIN_CASH_PCT * eq)
         if fill(pf, c["symbol"], "buy", price, usd=usd, reason=c.get("thesis", "조건 진입"), rule_id=c["id"]):
             pos = find_pos(pf, c["symbol"])
