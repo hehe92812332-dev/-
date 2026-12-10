@@ -46,6 +46,6 @@
 3. **이슈**: 실적 일정, 뉴스, 소송·규제, 업계 동향
 4. **탑5 운용사 13F** (BlackRock, Vanguard, Fidelity, State Street, JPMorgan AM): 최근 분기 증감
 5. **시장 국면**: `python3 history/regime.py --update` 점수 → 현금 비중·매수 크기 결정
-6. **역사·이론 원칙**: `knowledge/`(경제학·경영학·증시 역사), `history/feedback_1950.md`(1950~ 되돌려보기 피드백)
+6. **역사·이론 원칙**: `knowledge/`(경제학·경영학·통계학·증시 역사, QLD 운용 계획), `history/feedback_1950.md`(1950~ 되돌려보기 피드백)
 7. **비용 대비 기대 수익**: 기대 수익 ≥ 3%(왕복 비용 0.6%의 5배), 손절 후 5거래일 재진입 금지
 8. **lessons.md** 규칙 위반 여부 확인
