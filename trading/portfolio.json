@@ -1,31 +1,34 @@
 {
   "start_date": "2026-12-07",
   "starting_capital": 500.0,
-  "cash": 224.9999,
+  "cash": 224.1749,
   "positions": [
     {
       "symbol": "XOM",
       "shares": 0.770179,
-      "avg_price": 162.3,
+      "avg_price": 162.7869,
       "opened": "2026-12-07T09:30:04-05:00",
       "stop_price": 154.185,
-      "take_price": 178.53
+      "take_price": 178.53,
+      "cost_adjusted": "2026-12-10 소급: 수수료 0.25%+슬리피지 0.05% 평단 반영"
     },
     {
       "symbol": "XLV",
       "shares": 0.536423,
-      "avg_price": 186.42,
+      "avg_price": 186.9793,
       "opened": "2026-12-07T09:30:04-05:00",
       "stop_price": 178.9632,
-      "take_price": 201.3336
+      "take_price": 201.3336,
+      "cost_adjusted": "2026-12-10 소급: 수수료 0.25%+슬리피지 0.05% 평단 반영"
     },
     {
       "symbol": "JPM",
       "shares": 0.162356,
-      "avg_price": 307.965,
+      "avg_price": 308.8889,
       "opened": "2026-12-08T10:49:45-05:00",
       "stop_price": 295.6464,
-      "take_price": 332.6022
+      "take_price": 332.6022,
+      "cost_adjusted": "2026-12-10 소급: 수수료 0.25%+슬리피지 0.05% 평단 반영"
     }
   ],
   "realized_pnl": 0.0,
@@ -40,5 +43,6 @@
     "2026-12-08": [
       "JPM:buy"
     ]
-  }
+  },
+  "fees_paid": 0.825
 }

@@ -100,40 +100,56 @@ def find_pos(pf, sym):
     return next((p for p in pf["positions"] if p["symbol"] == sym), None)
 
 
+def costs():
+    c = load(P("costs.json"), {})
+    return c.get("commission_pct", 0.0) / 100, c.get("slippage_pct", 0.0) / 100
+
+
 def fill(pf, sym, side, price, usd=None, shares=None, reason="", rule_id=""):
+    """실전 대비: 호가 차이(슬리피지)만큼 불리하게 체결하고 수수료를 현금에서 뺀다.
+    평단(avg_price)에는 매수 수수료를 포함(세금 계산의 취득가액과 같은 방식)."""
     now = datetime.now(ET)
     pos = find_pos(pf, sym)
+    comm, slip = costs()
+    quote = price
     if side == "buy":
+        price = round(quote * (1 + slip), 4)
         usd = min(usd, pf["cash"])
         if usd < 1:
             return False
-        sh = round(usd / price, 6)
+        sh = round(usd / (1 + comm) / price, 6)
+        fee = round(sh * price * comm, 4)
+        cost_per_share = (sh * price + fee) / sh
         if pos:
             tot = pos["shares"] + sh
-            pos["avg_price"] = round((pos["avg_price"] * pos["shares"] + price * sh) / tot, 4)
+            pos["avg_price"] = round((pos["avg_price"] * pos["shares"] + cost_per_share * sh) / tot, 4)
             pos["shares"] = tot
         else:
-            pos = {"symbol": sym, "shares": sh, "avg_price": price, "opened": now.isoformat(timespec="seconds")}
+            pos = {"symbol": sym, "shares": sh, "avg_price": round(cost_per_share, 4), "opened": now.isoformat(timespec="seconds")}
             pf["positions"].append(pos)
-        pf["cash"] = round(pf["cash"] - sh * price, 4)
+        pf["cash"] = round(pf["cash"] - sh * price - fee, 4)
     else:
         if not pos:
             return False
+        price = round(quote * (1 - slip), 4)
         sh = pos["shares"] if shares is None else min(shares, pos["shares"])
-        pnl = (price - pos["avg_price"]) * sh
+        fee = round(sh * price * comm, 4)
+        pnl = (price - pos["avg_price"]) * sh - fee
         pf["realized_pnl"] = round(pf.get("realized_pnl", 0) + pnl, 4)
-        pf["cash"] = round(pf["cash"] + sh * price, 4)
+        pf["cash"] = round(pf["cash"] + sh * price - fee, 4)
         pos["shares"] = round(pos["shares"] - sh, 6)
         if pos["shares"] <= 1e-6:
             pf["positions"].remove(pos)
-        reason = f"{reason} (실현손익 {pnl:+.2f}$)"
+        reason = f"{reason} (실현손익 수수료 포함 {pnl:+.2f}$)"
+    pf["fees_paid"] = round(pf.get("fees_paid", 0) + fee, 4)
     pf["trade_count"] = pf.get("trade_count", 0) + 1
     pf.setdefault("traded_today", {}).setdefault(now.strftime("%Y-%m-%d"), []).append(f"{sym}:{side}")
     append_csv(P("trades.csv"),
                ["datetime_et", "symbol", "side", "shares", "price", "amount_usd", "reason", "price_source"],
                [now.isoformat(timespec="seconds"), sym, side, sh, price, round(sh * price, 2),
-                f"[{rule_id}] {reason}", "yahoo chart (tickbot)"])
-    log(f"체결 {side} {sym} {sh}주 @ {price} — {reason}")
+                f"[{rule_id}] {reason} | 시세 {quote}, 슬리피지 {slip*100:.2f}%, 수수료 ${fee:.2f}",
+                "yahoo chart (tickbot)"])
+    log(f"체결 {side} {sym} {sh}주 @ {price} (시세 {quote}, 수수료 ${fee:.2f}) — {reason}")
     return True
 
 
@@ -236,7 +252,7 @@ def main():
         import shutil, tempfile
         global BASE
         sim = tempfile.mkdtemp(prefix="tickbot-sim-")
-        for f in ("portfolio.json", "rules.json", "tickbot_state.json", "trades.csv"):
+        for f in ("portfolio.json", "rules.json", "tickbot_state.json", "trades.csv", "costs.json"):
             if os.path.exists(P(f)):
                 shutil.copy(P(f), os.path.join(sim, f))
         BASE = sim
