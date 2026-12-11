@@ -17,3 +17,7 @@ log
 "2026-12-11 12:25:22 tickbot 시작 (간격 1.0s, simulate=False)"
 2026-12-11 12:25:27 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
 2026-12-11 12:25:31 뉴스 수집 시작 (피드 14개 성공)
+2026-12-11 13:01:51 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-11 13:01:53 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-11 13:01:54 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-11 13:17:23 가격 실패 JPM: HTTP Error 500: INKApi Error (대기 2s)
