@@ -14,3 +14,6 @@ log
 2026-12-11 10:28:32 뉴스 수집 실패 google:MACRO: HTTP Error 503: Service Unavailable
 2026-12-11 10:52:22 가격 실패 LLY: <urlopen error _ssl.c:1018: The handshake operation timed out> (대기 2s)
 2026-12-11 10:56:56 가격 실패 LLY: The read operation timed out (대기 2s)
+"2026-12-11 12:25:22 tickbot 시작 (간격 1.0s, simulate=False)"
+2026-12-11 12:25:27 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-11 12:25:31 뉴스 수집 시작 (피드 14개 성공)
