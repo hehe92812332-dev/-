@@ -1,0 +1,2 @@
+date,ticker,rating,horizon_months,price,benchmark,benchmark_price,bear,base,bull,report,notes
+2026-12-11,TSLA,Underweight,12,349.17,SPY,705.29,230-290,330-400,480-520,reports/TSLA/2026-12-11/report.md,"PER 429·FCF수익률 0.24%·실질 영업이익률 1.5%. 성장 옵션은 인정하나 현재가는 10년 FCF 연 50~65% 성장을 가정. 신규 매수 회피"

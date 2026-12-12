@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>report</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="/home/user/-/trading/analysis/tools/style.css" />
+  <style>header#title-block-header{display:none}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">report</h1>
+</header>
+<h1 id="테슬라tsla-종목-분석-2026-12-11-종가-기준">테슬라(TSLA) 종목
+분석 — 2026-12-11 종가 기준</h1>
+<blockquote>
+<p><strong>의견: Underweight (12개월)</strong> — 미보유 상태이므로
+<strong>신규 매수 회피</strong>. 현재가 $349.17. 모의투자 학습용
+분석이며 투자 권유가 아닙니다. 숫자 옆 괄호는 출처·기간입니다. “계산”은
+공시 값으로 직접 계산한 값, “추론”은 근거에서 끌어낸 판단입니다.</p>
+</blockquote>
+<h2 id="투자-요약">1. 투자 요약</h2>
+<ul>
+<li><strong>사업은 정체, 가격은 미래 옵션.</strong> 최근 4분기 매출
+$1,036억(SEC, 2025Q4~2026Q3 합, 계산)은 2024년 연간($977억)보다 6%
+많지만, 최근 분기 매출은 전년 대비 -0.2%, 영업이익 -56%, 순이익
+-43%입니다.</li>
+<li><strong>실질 수익성은 더 낮습니다.</strong> 3분기 영업이익
+$7.18억에는 일회성 관세 환급 +$7.86억이 들어 있고, 규제 크레딧 환입
+-$4.75억이 빠져 있습니다. 둘을 걷어내면 약 $4.07억, 영업이익률 약
+1.5%입니다(10-Q, 계산).</li>
+<li><strong>값은 매우 비쌉니다.</strong> PER 429배, FCF 수익률
+0.24%(시총 $1.38조, SEC·Yahoo, 계산). 동종 자동차(GM 18배, 포드 14배)는
+물론 애플(37배), 엔비디아(14배)보다 훨씬 높습니다.</li>
+<li><strong>현재가가 가정하는 미래:</strong> 할인율 9~15%에서 향후 10년
+FCF가 <strong>매년 48~65% 성장</strong>해야 지금 가격이 정당화됩니다(DCF
+역산, 계산). 회사가 설비투자를 2026년 $200억 이상으로 늘리는 중이라 단기
+FCF는 오히려 줄어들 가능성이 큽니다(추론).</li>
+<li><strong>위험이 큽니다.</strong> 베타 2.07(S&amp;P가 10% 빠지면 평균
+약 21% 하락), 20일 변동성 70%, 주가는 200일선 아래(-8%)입니다. 스페이스X
+합병 무산(12/7)으로 단기 촉매도 사라졌습니다.</li>
+<li><strong>반대 논리도 강합니다.</strong> 순현금 $375억,
+로보택시·사이버캡·에너지저장·옵티머스는 숫자로 잡히지 않는 옵션이고,
+테슬라 주가는 실적보다 기대에 움직여 왔습니다. 그래서 Sell이 아니라
+<strong>Underweight</strong>입니다.</li>
+</ul>
+<h2 id="사업과-실적-equity-research">2. 사업과 실적 (Equity
+Research)</h2>
+<h3 id="분기-실적-sec-edgar-백만-달러">분기 실적 (SEC EDGAR, 백만
+달러)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>분기</th>
+<th>매출</th>
+<th>매출총이익</th>
+<th>영업이익</th>
+<th>순이익</th>
+<th>영업현금흐름</th>
+<th>설비투자</th>
+<th>FCF(계산)</th>
+<th>R&amp;D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2025Q3</td>
+<td>28,095</td>
+<td>5,054</td>
+<td>1,624</td>
+<td>1,373</td>
+<td>6,238</td>
+<td>2,248</td>
+<td>3,990</td>
+<td>1,630</td>
+</tr>
+<tr class="even">
+<td>2025Q4</td>
+<td>24,901</td>
+<td>5,009</td>
+<td>1,409</td>
+<td>840</td>
+<td>3,813</td>
+<td>2,393</td>
+<td>1,420</td>
+<td>1,783</td>
+</tr>
+<tr class="odd">
+<td>2026Q1</td>
+<td>22,387</td>
+<td>4,720</td>
+<td>941</td>
+<td>477</td>
+<td>3,937</td>
+<td>2,493</td>
+<td>1,444</td>
+<td>1,946</td>
+</tr>
+<tr class="even">
+<td>2026Q2</td>
+<td>28,236</td>
+<td>4,751</td>
+<td>398</td>
+<td>1,114</td>
+<td>4,697</td>
+<td>5,789</td>
+<td>-1,092</td>
+<td>2,371</td>
+</tr>
+<tr class="odd">
+<td>2026Q3</td>
+<td>28,046</td>
+<td>5,494</td>
+<td>718</td>
+<td>787</td>
+<td>6,263</td>
+<td>4,732</td>
+<td>1,531</td>
+<td>2,761</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>매출 구성(2026Q3, 10-Q):</strong> 자동차 $205.6억(-3%),
+서비스·기타 $46.1억(+33%), 에너지 $28.8억(-16%). 성장은
+서비스(충전·보험·FSD 등)에서만 나오고 있습니다.</li>
+<li><strong>매출총이익률</strong> 19.6%(전년 18.0%)는 좋아졌지만, 관세
+환급 효과가 들어 있습니다.</li>
+<li><strong>R&amp;D가 1년 새 70% 늘었고</strong>(분기 $16.3억 →
+$27.6억), 영업이익을 깎는 주된 이유입니다. AI·로보택시·반도체
+투자입니다.</li>
+<li><strong>판매:</strong> 2026년 3분기까지 약 132만 대 인도(10-Q).
+4분기 컨센서스 47.7만 대(Visible Alpha), 골드만삭스 51만 대 전망.</li>
+<li><strong>설비투자:</strong> 회사는 2026년 설비투자를 “$200억 초과”로
+예상합니다(10-Q). 1~3분기 합이 $130억이라 4분기에 $70억 이상이
+남았습니다. 4분기 FCF는 마이너스가 될 가능성이 큽니다(추론).</li>
+<li><strong>자금:</strong> 9/29에 총 $300억 신용한도(3년 지연인출 대출
+$200억 등)를 새로 열었습니다(8-K). 순현금은 $375억(현금+단기투자 $454억
+− 차입 $80억, 2026-09-30, 계산)으로 탄탄하지만, 투자 규모가
+영업현금흐름을 넘어서고 있다는 뜻입니다.</li>
+</ul>
+<h3 id="최근-공시와-사건">최근 공시와 사건</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>날짜</th>
+<th>공시</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>12/07</td>
+<td>8-K 8.01</td>
+<td>스페이스X와의 합병 협상 종료(가치평가 이견). 특별위원회 해산. 당일
+주가 -10.4%</td>
+</tr>
+<tr class="even">
+<td>12/03</td>
+<td>8-K 5.07</td>
+<td>주주총회: 머스크 이사 재선임(찬성 2,779M / 반대 128M), 덴홈 의장
+반대표 709M로 많음</td>
+</tr>
+<tr class="odd">
+<td>12/08</td>
+<td>Form 4</td>
+<td>바이바브 타네자 CFO 지분 변동 신고(12/05 거래) — 세부 내역
+미확인</td>
+</tr>
+<tr class="even">
+<td>10/22</td>
+<td>10-Q</td>
+<td>3분기 보고서. 관세 환급, 규제 크레딧 환입, 증권
+집단소송(오토파일럿·FSD 관련 진술) 진행 중</td>
+</tr>
+<tr class="odd">
+<td>09/29</td>
+<td>8-K 1.01</td>
+<td>$300억 신용한도 계약</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>스페이스X 지분 $20억(지분율 1% 미만, 2026년 3월, 지분법 회계)을
+보유하고 있습니다(10-Q).</li>
+<li><strong>컨센서스(합병 무산 직후 보도):</strong> 45명 중 매수 22 /
+중립 22 / 매도 1, 평균 목표가 약 $424(S&amp;P Global, 하향 반영 전).
+하향: Baird $475→$375(중립), JP모건 $430→$380, 골드만 $360 유지(중립).
+강세: 웨드부시 아이브스 $500, CLSA $520.</li>
+</ul>
+<h2 id="밸류에이션">3. 밸류에이션</h2>
+<h3 id="동종-비교-sec-최근-4분기-1211-종가">동종 비교 (SEC 최근 4분기,
+12/11 종가)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>종목</th>
+<th>시총($B)</th>
+<th>PER</th>
+<th>PSR</th>
+<th>EV/EBIT</th>
+<th>FCF수익률</th>
+<th>영업이익률</th>
+<th>매출 YoY</th>
+<th>베타</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>TSLA</strong></td>
+<td>1,380</td>
+<td><strong>429</strong></td>
+<td>13.3</td>
+<td>387</td>
+<td>0.24%</td>
+<td>3.3%</td>
+<td>-0.2%</td>
+<td>2.07</td>
+</tr>
+<tr class="even">
+<td>GM</td>
+<td>71</td>
+<td>18</td>
+<td>0.38</td>
+<td>40</td>
+<td>20.3%*</td>
+<td>2.3%</td>
+<td>+2.9%</td>
+<td>0.99</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>43</td>
+<td>14</td>
+<td>0.23</td>
+<td>-</td>
+<td>-</td>
+<td>-3.8%</td>
+<td>-2.0%</td>
+<td>0.84</td>
+</tr>
+<tr class="even">
+<td>NVDA</td>
+<td>3,061</td>
+<td>14</td>
+<td>8.5</td>
+<td>13</td>
+<td>5.2%</td>
+<td>66.1%</td>
+<td>+103%</td>
+<td>2.44</td>
+</tr>
+<tr class="odd">
+<td>AAPL</td>
+<td>4,921</td>
+<td>37</td>
+<td>10.3</td>
+<td>31</td>
+<td>2.8%</td>
+<td>33.0%</td>
+<td>+11.7%</td>
+<td>0.58</td>
+</tr>
+</tbody>
+</table>
+<p>* GM은 금융 자회사 현금흐름이 섞여 FCF가 과대해 보일 수 있습니다.
+RIVN은 적자라 배수가 없습니다.</p>
+<ul>
+<li>테슬라는 <strong>자동차 회사의 성장률과 이익률로 빅테크보다 높은
+배수</strong>를 받고 있습니다. 이 차이는 자율주행·로봇 같은 미래 사업의
+가치로만 설명됩니다.</li>
+</ul>
+<h3 id="dcf-계산-가정이-결과를-좌우하므로-범위로-읽을-것">DCF (계산,
+가정이 결과를 좌우하므로 범위로 읽을 것)</h3>
+<ul>
+<li>기준: 최근 4분기 FCF $33억, 무위험금리 4.88%(10년물), 베타 2.07,
+위험프리미엄 5% → 자기자본비용 15.2%, WACC 15.2%. 영구성장률 2.5%.
+순현금 $375억, 주식 39.5억 주.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>할인율  가정</th>
+<th>10년 성장 0%</th>
+<th>5년 20%→5년 10%</th>
+<th>5년 30%→5년 15%</th>
+<th>현재가($349)를 맞추는 10년 연성장률</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>9%</td>
+<td>-</td>
+<td>$44</td>
+<td>$74</td>
+<td><strong>47.8%</strong></td>
+</tr>
+<tr class="even">
+<td>10%</td>
+<td>-</td>
+<td>$39</td>
+<td>$63</td>
+<td>50.9%</td>
+</tr>
+<tr class="odd">
+<td>12%</td>
+<td>-</td>
+<td>$32</td>
+<td>$49</td>
+<td>56.7%</td>
+</tr>
+<tr class="even">
+<td>15.2% (CAPM)</td>
+<td>$15</td>
+<td>$25</td>
+<td>$36</td>
+<td>64.8%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>해석:</strong> 매우 낙관적인 가정(10년간 FCF 연 20~30%
+성장)으로도 $40~74입니다. 지금 가격은 현재 사업의 연장선이 아니라,
+<strong>로보택시·로봇 사업이 수천억 달러 규모로 성공한다는
+기대</strong>를 담고 있습니다(추론). DCF로는 테슬라 가격을 설명할 수
+없고, 이것이 바로 위험입니다. 기대가 꺾이면 바닥을 받쳐줄 현금흐름이
+없습니다.</li>
+</ul>
+<h2 id="주가-흐름-quant-research">4. 주가 흐름 (Quant Research)</h2>
+<h3 id="기간별-수익률-yahoo-일봉">기간별 수익률 (%, Yahoo 일봉)</h3>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>1주</th>
+<th>1개월</th>
+<th>3개월</th>
+<th>6개월</th>
+<th>1년</th>
+<th>연초 대비</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TSLA</td>
+<td>-15.0</td>
+<td>-10.7</td>
+<td>-2.7</td>
+<td>-14.1</td>
+<td>-22.7</td>
+<td>-22.4</td>
+</tr>
+<tr class="even">
+<td>SPY</td>
+<td>-3.1</td>
+<td>-7.2</td>
+<td>-7.3</td>
+<td>-4.9</td>
+<td>+2.6</td>
+<td>+3.4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="위험-지표-2025-12-10-2026-12-11-일봉-252개">위험 지표
+(2025-12-10 ~ 2026-12-11, 일봉 252개)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>지표</th>
+<th>값</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>변동성 1년 / 20일</td>
+<td>48.4% / <strong>69.8%</strong></td>
+<td>최근 한 달 흔들림이 평소의 1.4배</td>
+</tr>
+<tr class="even">
+<td>최대 낙폭</td>
+<td><strong>-39.1%</strong> (2025-12-16 고점 → 2026-07-29 저점),
+미회복</td>
+<td>1년 안에 40% 가까이 빠진 적 있음</td>
+</tr>
+<tr class="odd">
+<td>하루 VaR 95% / ES 95%</td>
+<td>-4.6% / -7.4%</td>
+<td>20일에 한 번은 -4.6%보다 나쁜 날, 그날 평균 -7.4%</td>
+</tr>
+<tr class="even">
+<td>베타 (SPY 대비)</td>
+<td><strong>2.07</strong> (표준오차 0.15), 상관 0.66</td>
+<td>시장 움직임의 2배</td>
+</tr>
+<tr class="odd">
+<td>샤프 / 소르티노 / 칼마</td>
+<td>-0.56 / -0.76 / -0.58</td>
+<td>위험 대비 성과 마이너스</td>
+</tr>
+<tr class="even">
+<td>가장 큰 하루 변동</td>
+<td>7/23 -14.5%, 11/23 +11.5%, 11/5 -10.8%, 12/7 -10.4%</td>
+<td>한 해에 ±10%가 4번</td>
+</tr>
+</tbody>
+</table>
+<h3 id="기술-지표-1211-종가">기술 지표 (12/11 종가)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>지표</th>
+<th>값</th>
+<th>읽는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>50일선 / 200일선</td>
+<td>382.0 / 379.8</td>
+<td>종가가 둘 다 아래(-8.6% / -8.1%)</td>
+</tr>
+<tr class="even">
+<td>교차</td>
+<td>12/3 골든크로스 직후 12/7 200일선 이탈</td>
+<td>11월에만 200일선을 6번 오르내림 → 방향 없음</td>
+</tr>
+<tr class="odd">
+<td>RSI(14)</td>
+<td>38.6 (20일 전 56.5)</td>
+<td>약세 쪽이지만 과매도(30)는 아님. 1년 중 30 아래 5일(모두 7월 저점
+부근)</td>
+</tr>
+<tr class="even">
+<td>MACD</td>
+<td>-5.61, 시그널 1.12, 히스토그램 -6.73</td>
+<td>하락 모멘텀</td>
+</tr>
+<tr class="odd">
+<td>ADX(14)</td>
+<td>16.0 (+DI 19.1 / -DI 35.4)</td>
+<td>추세 강도는 약함(25 미만), 방향은 하락 쪽</td>
+</tr>
+<tr class="even">
+<td>볼린저(20일)</td>
+<td>333.5 / 384.1 / 434.7</td>
+<td>하단 밴드에 근접</td>
+</tr>
+<tr class="odd">
+<td>ATR(14)</td>
+<td>$18.94 (가격의 5.4%)</td>
+<td>하루 평균 움직임이 5% 넘음</td>
+</tr>
+<tr class="even">
+<td>52주 고가 / 저가</td>
+<td>489.88 (2025-12-16) / 298.32 (2026-07-29)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>정리: 추세·모멘텀이 모두 약세 쪽이지만 추세 강도가 약해 “본격 하락
+추세”라고 보긴 어렵습니다. 가격이 기댄 자리로는 볼린저 하단 333과 7월
+저점 298이 있습니다(지표는 과거 가격의 요약이며 예측이 아닙니다).</li>
+</ul>
+<h2 id="거시-환경-macro-strategy">5. 거시 환경 (Macro Strategy)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>지표</th>
+<th>값 (12/11)</th>
+<th>테슬라에 닿는 경로</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>시장 국면 점수</td>
+<td><strong>2/3</strong> (S&amp;P 200일선 -4.2%, 금리차 +0.64%p, VIX
+23.2)</td>
+<td>국면 2점에선 조건부·소액만(우리 규칙)</td>
+</tr>
+<tr class="even">
+<td>10년물 금리</td>
+<td>4.88%</td>
+<td>먼 미래 현금흐름에 기대는 주식일수록 금리에 민감. 테슬라는 가치
+대부분이 먼 미래라 금리 상승에 불리</td>
+</tr>
+<tr class="odd">
+<td>연준</td>
+<td>12/9 인상(4.00~4.25%), 2027년 2회 추가 시사</td>
+<td>자동차 할부 금리 부담 → 판매에 역풍</td>
+</tr>
+<tr class="even">
+<td>AI 투자 심리</td>
+<td>12/10 AI 인프라 매도, 서버주 약세</td>
+<td>테슬라는 “AI 회사” 기대를 받는 만큼 AI 심리에 함께 흔들림</td>
+</tr>
+<tr class="odd">
+<td>유가</td>
+<td>4개월 최저(이란 긴장 완화)</td>
+<td>전기차 상대 매력엔 약간 불리</td>
+</tr>
+<tr class="even">
+<td>정책</td>
+<td>규제 크레딧 제한(10-Q), IEEPA 관세 무효 판결로 환급</td>
+<td>크레딧 수입 감소는 구조적, 관세 환급은 일회성</td>
+</tr>
+</tbody>
+</table>
+<h2 id="위험과-시나리오-risk-analysis">6. 위험과 시나리오 (Risk
+Analysis)</h2>
+<h3 id="시나리오-12개월">시나리오 (12개월)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>약세</th>
+<th>기본</th>
+<th>강세</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>가격 범위</td>
+<td><strong>$230~290</strong></td>
+<td><strong>$330~400</strong></td>
+<td><strong>$480~520</strong></td>
+</tr>
+<tr class="even">
+<td>동인</td>
+<td>4분기 인도 47만 대 미달, 실질 영업이익률 0% 근처, FCF 마이너스 지속,
+시장 조정 시 베타 2배</td>
+<td>인도 컨센서스 수준, 설비투자 $200억+로 FCF 0 근처, 기대와 실적 사이
+박스권</td>
+<td>사이버캡 인도·로보택시 도시 확대가 숫자로 확인, 합병 재논의, 4분기
+51만 대 이상</td>
+</tr>
+<tr class="odd">
+<td>근거</td>
+<td>52주 저점 298, 시장 -10% 시 약 -21%(베타)</td>
+<td>200일선 380 부근, JP모건 380·Baird 375·골드만 360</td>
+<td>아이브스 500, CLSA 520, 52주 고점 490</td>
+</tr>
+<tr class="even">
+<td>조기 신호</td>
+<td>1/2 인도 발표 미달, 1월 실적에서 2027 설비투자 상향 + 마진 하락</td>
+<td>인도 47~50만, 마진 보합</td>
+<td>사이버캡 실제 인도 대수 공개, FSD 구독 급증</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>비대칭(추론):</strong> 가격 범위만 보면 상하가 비슷하지만,
+아래쪽은 현금흐름이라는 바닥이 없고 위쪽은 아직 숫자로 확인되지 않은
+기대에 기댑니다. 확률을 숫자로 붙일 근거는 부족합니다.</li>
+</ul>
+<h3 id="주요-위험">주요 위험</h3>
+<ol type="1">
+<li><strong>가격 위험:</strong> 베타 2, 20일 변동성 70%, 하루 -10%
+이상이 1년에 3번.</li>
+<li><strong>실적 위험:</strong> 실질 영업이익률 약 1.5%,
+R&amp;D·설비투자 급증, 규제 크레딧 감소.</li>
+<li><strong>이벤트:</strong> 1/2 전후 4분기 인도 발표, 1월 하순 4분기
+실적·2027 가이던스, 증권 집단소송.</li>
+<li><strong>지배구조:</strong> 머스크 의존도(스페이스X·xAI와의 관계),
+의장 반대표 24%.</li>
+<li><strong>재무:</strong> 현재는 탄탄(순현금 $375억)하나 신용한도
+$300억 개설은 투자가 현금 창출을 앞선다는 신호.</li>
+</ol>
+<h2 id="반대-논리-검증-thesis-review">7. 반대 논리 검증 (Thesis
+review)</h2>
+<ul>
+<li><strong>가장 강한 반론(강세 쪽):</strong> 테슬라는 10년 넘게 DCF로
+“비싸다”는 평가를 받으면서도 올랐습니다. 순현금이 많아 망할 위험이 낮고,
+로보택시가 확장되면 자동차가 아니라 플랫폼 회사로 재평가됩니다.
+에너지저장(이익률 33%)도 별도 가치가 있습니다.
+<ul>
+<li><em>인정:</em> 옵션 가치는 실재하고, 시점을 맞춰 공매도하는 건
+위험합니다. 그래서 Sell이 아닙니다.</li>
+<li><em>답변:</em> 우리 판단은 “떨어진다”가 아니라 “지금 사기엔 위험
+대비 근거가 부족하다”입니다. 기대가 실적으로 확인되기 전에 사면, 확인
+실패 시 하락폭(베타 2, 52주 낙폭 -39%)이 큽니다.</li>
+<li><em>증거로 결론 못 내는 점:</em> 로보택시의 실제 경제성(대당 수익,
+확장 속도)은 아직 공개된 숫자가 없습니다.</li>
+</ul></li>
+<li><strong>사전 부검 — “1년 뒤 이 의견이 틀렸다면?”:</strong>
+로보택시가 여러 도시로 빠르게 늘고 사이버캡 인도가 숫자로 확인되거나,
+스페이스X 합병이 다시 추진돼 주가가 $500을 넘는 경우. 미보유 상태라
+손실이 아니라 <strong>기회비용</strong>입니다.</li>
+<li><strong>컨센서스와의 차이:</strong> 시장 평균 목표가($424)와 의견
+분포(매수 22 / 중립 22)보다 우리가 더 부정적입니다. 근거는 일회성 항목을
+걷어낸 실질 이익률(1.5%)과 설비투자 증가로 인한 FCF 감소이며, 이 둘은
+1월 실적에서 확인됩니다.</li>
+</ul>
+<h2 id="결론과-모의투자-적용">8. 결론과 모의투자 적용</h2>
+<ul>
+<li><strong>의견: Underweight, 12개월.</strong> 미보유 → 신규 매수하지
+않음. <code>analysis/decisions.csv</code>에 기록, 2027-12에 SPY 대비로
+채점.</li>
+<li><strong>다시 볼 조건(둘 중 하나):</strong>
+<ol type="1">
+<li>4분기 인도 50만 대 이상 + 1월 실적에서 실질 영업이익률 개선 + 종가가
+200일선 위로 회복</li>
+<li>사이버캡·로보택시 매출이 실적에 별도 숫자로 나오기 시작</li>
+</ol></li>
+<li><strong>그래도 산다면(모의 규칙):</strong> 국면 2점 → 최대 $25(5%),
+손절 -12%(ATR의 약 2배), 기대수익 +20% 이상이 있을 때만. 실적 발표
+직전은 피함.</li>
+<li><strong>빠진 것:</strong> 무료 컨센서스 추정치(EPS·매출) 원자료,
+4분기 인도 공식 수치(1월 발표), CFO Form 4 세부 거래 내용, 사이버캡 실제
+인도 대수.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li>SEC EDGAR: <a
+href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm">10-Q
+2026Q3</a> · <a
+href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm">8-K
+12/7 합병 협상 종료</a> · <a
+href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026077324/tsla-20261203.htm">8-K
+12/3 주총</a> · <a
+href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026063820/tsla-20260929.htm">8-K
+9/29 신용한도</a> · companyfacts XBRL(CIK 0001318605)</li>
+<li>가격·금리·VIX: Yahoo Finance 일봉(비공식 API)</li>
+<li>보도: <a
+href="https://www.cnbc.com/2026/12/07/tesla-stock-spacex-merger-talks-end.html">CNBC
+12/7</a> · <a
+href="https://www.tipranks.com/news/tesla-stock-tsla-sinks-10-after-spacex-merger-termination-heres-what-top-analysts-see-next">TipRanks</a>
+· <a
+href="https://finance.yahoo.com/technology/article/ives-calls-tesla-spacex-merger-termination-a-shocker-but-thinks-it-could-still-happen-150902769.html">Yahoo/Ives</a>
+· <a
+href="https://www.fool.com/investing/2026/12/11/elon-musk-broke-his-silence-on-the-failed-tesla-spacex-merger-with-a-9-word-joke-shareholders-of-both-stocks-shouldn-t-laugh-it-off/">Motley
+Fool 12/11</a> · <a
+href="https://teslanewswire.com/articles/goldman-sachs-tesla-q4-2026-deliveries-510000-vs-477000-consensus-neutral-360-target-dec-9-2026">Goldman
+4분기 인도 전망(2차 보도)</a> · <a
+href="https://interestingengineering.com/transportation/teslas-cybercab-appears-buyers-apps">Interesting
+Engineering 사이버캡</a></li>
+<li>분석 틀: TradingAgents(Tauric Research, Apache-2.0) full-analysis
+스킬과 4개 전문가 정의</li>
+</ul>
+</body>
+</html>
