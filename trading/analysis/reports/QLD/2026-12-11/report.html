@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>report</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="/home/user/-/trading/analysis/tools/style.css" />
+  <style>header#title-block-header{display:none}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">report</h1>
+</header>
+<h1 id="qld나스닥100-2배-etf-분석-2026-12-11-종가-기준">QLD(나스닥100
+2배 ETF) 분석 — 2026-12-11 종가 기준</h1>
+<blockquote>
+<p><strong>의견: Underweight (12개월)</strong> — 규칙대로 <strong>QLD
+20% / 현금 80% 유지</strong>. 평소 비중(약 40~60%)보다 낮게 가져가고,
+추가 매수는 규칙이 바뀔 때만 합니다. 현재가 $69.11. 모의투자 학습용
+분석이며 투자 권유가 아닙니다. 괄호 안은 출처·기간, “계산”은 직접 계산한
+값, “추론”은 근거에서 끌어낸 판단입니다. ETF라서 회사 재무제표가
+없습니다. 그래서 TradingAgents 틀에서 Equity Research 자리는
+<strong>상품 구조(비용·추적·구성 종목)</strong> 분석으로 바꿨습니다.</p>
+</blockquote>
+<h2 id="투자-요약">1. 투자 요약</h2>
+<ul>
+<li><strong>QLD는 나스닥100의 “하루” 수익률을 2배로 따라갑니다.</strong>
+1년 이상 들고 있으면 2배가 되지 않습니다. 최근 1년 나스닥100(QQQ)은
++2.1%였는데 QLD는 <strong>-6.2%</strong>였습니다(Yahoo 일봉, 계산).</li>
+<li><strong>들고 있는 비용이 연 약 5%입니다.</strong> 이상적인 “매일
+2배”와 비교해 실제 QLD는 1년·3년·5년 모두 연 4.8~5.3%씩
+뒤처졌습니다(계산). 운용보수 0.89%에 2배를 만들기 위해 빌리는 돈의
+이자(지금 금리 4%대)가 더해진 값입니다(추론).</li>
+<li><strong>지금 환경은 QLD에 불리합니다.</strong> 나스닥100이 1년에
+산술 평균 <strong>13.4% 이상</strong> 올라야 QLD가 QQQ보다
+낫습니다(변동성 24% 기준, 계산). 자산운용사들의 향후 몇 년 미국 주식
+전망은 연 5~8%입니다(뱅가드 2027 전망). 이 경우 QLD의 기대 복리 수익은
+0% 안팎으로, 현금 이자(약 4%)보다 낮습니다(계산).</li>
+<li><strong>지금은 하락 추세이고 변동이 큽니다.</strong> 나스닥100이
+200일선보다 6.7% 아래에 있고, QLD는 고점(10/6) 대비 -37%입니다. QLD의
+최근 20일 변동성은 79%(1년 평균 47%)이고, 12/8에 데드크로스(50일선이
+200일선 아래로)가 났습니다.</li>
+<li><strong>그래서 결론은 비중을 낮게 유지하는 것입니다.</strong> 이미
+정한 운용 규칙(변동성 맞춤 + 추세)이 내는 목표 비중 20%와 이 분석의
+결론이 같습니다. 단독으로 오래 들고 가는 상품이 아니라, 조건이 좋을 때만
+비중을 키우는 상품입니다.</li>
+</ul>
+<h2 id="상품-구조-equity-research-대체">2. 상품 구조 (Equity Research
+대체)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>항목</th>
+<th>값</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>목표</td>
+<td>나스닥100 하루 수익률의 2배(수수료 전)</td>
+<td>ProShares</td>
+</tr>
+<tr class="even">
+<td>순자산</td>
+<td>약 $124억 (2026-12-03)</td>
+<td>ProShares</td>
+</tr>
+<tr class="odd">
+<td>운용보수</td>
+<td>순 0.89% (총 0.96%, 보수 면제 반영)</td>
+<td>ProShares — 면제 연장 여부에 따라 바뀔 수 있음</td>
+</tr>
+<tr class="even">
+<td>20일 평균 거래량</td>
+<td>약 855만 주</td>
+<td>Yahoo, 계산</td>
+</tr>
+<tr class="odd">
+<td>2배를 만드는 방법</td>
+<td>스왑 등 파생상품 → 빌린 돈만큼 단기금리 비용</td>
+<td>추론</td>
+</tr>
+</tbody>
+</table>
+<h3 id="실제-추적-성과-yahoo-일봉-계산">실제 추적 성과 (Yahoo 일봉,
+계산)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>기간</th>
+<th>QLD 실제</th>
+<th>이상적 “매일 2배”(비용 0)</th>
+<th>QQQ 수익×2 (단순 계산)</th>
+<th>QQQ</th>
+<th>연 비용 차이</th>
+<th>추적오차(연)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1년</td>
+<td><strong>-6.2%</strong></td>
+<td>-1.7%</td>
+<td>+4.1%</td>
+<td>+2.1%</td>
+<td>4.80%</td>
+<td>1.46%</td>
+</tr>
+<tr class="even">
+<td>3년</td>
+<td>+105.3%</td>
+<td>+139.7%</td>
+<td>+132.7%</td>
+<td>+66.4%</td>
+<td>5.30%</td>
+<td>1.26%</td>
+</tr>
+<tr class="odd">
+<td>5년</td>
+<td>+59.4%</td>
+<td>+101.4%</td>
+<td>+126.6%</td>
+<td>+63.3%</td>
+<td>4.79%</td>
+<td>1.35%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>두 가지 손실이 겹칩니다.</strong>
+<ol type="1">
+<li><strong>변동성 손실:</strong> 오르내림이 반복되면 2배 상품은
+줄어듭니다. 지난 1년 “매일 2배”는 비용이 0이어도 -1.7%로, QQQ(+2.1%)보다
+나빴습니다.</li>
+<li><strong>보유 비용:</strong> 그 위에 연 약 5%가 더 빠졌습니다.</li>
+</ol>
+<ul>
+<li>5년 동안 QQQ는 +63%였는데, 위험이 2배인 QLD도 +59%에
+그쳤습니다.</li>
+</ul></li>
+<li><strong>구성:</strong> 나스닥100은 상위 10개 종목이 약 45%(상위 5개
+28%, 빅테크 7개 35%, 2026-06-30 기준)입니다. 소수 대형
+기술주(엔비디아·애플·마이크로소프트 등)와 AI 투자 심리에 크게
+좌우됩니다(Nasdaq). 테슬라도 포함되어 있습니다.</li>
+</ul>
+<h2 id="밸류에이션-이-가격에-기대할-수-있는-수익">3. 밸류에이션 — “이
+가격에 기대할 수 있는 수익”</h2>
+<p>ETF 자체엔 PER을 붙이기 어렵습니다. 그래서 나스닥100이 얼마나
+오를지에 따라 QLD가 1년에 얼마나 불어나는지(기대 복리 수익)를
+계산했습니다. 식은 QLD ≈ 2μ − 2σ² − 비용 4.8%이고, μ는 나스닥100의 산술
+평균 수익률, σ는 변동성입니다(계산).</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>나스닥100 연 수익(산술)</th>
+<th>변동성 24% (평소): QQQ</th>
+<th>QLD</th>
+<th>변동성 40% (지금 수준): QQQ</th>
+<th>QLD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5% (보수적 전망)</td>
+<td>+2.1%</td>
+<td><strong>-6.3%</strong></td>
+<td>-3.0%</td>
+<td>-26.8%</td>
+</tr>
+<tr class="even">
+<td>8% (운용사 전망 상단)</td>
+<td>+5.1%</td>
+<td><strong>-0.3%</strong></td>
+<td>0.0%</td>
+<td>-20.8%</td>
+</tr>
+<tr class="odd">
+<td>10%</td>
+<td>+7.1%</td>
+<td>+3.7%</td>
+<td>+2.0%</td>
+<td>-16.8%</td>
+</tr>
+<tr class="even">
+<td>17.5% (1985~2026 평균)</td>
+<td>+14.6%</td>
+<td><strong>+18.7%</strong></td>
+<td>+9.5%</td>
+<td>-1.8%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>손익분기:</strong> QLD가 QQQ보다 나으려면 나스닥100 산술
+평균이 평소 변동성에서 <strong>13.4%</strong>, 지금 변동성에서
+<strong>28.8%</strong>를 넘어야 합니다.</li>
+<li><strong>해석:</strong> QLD는 “나스닥이 오를 것”만으로는 부족하고,
+<strong>“변동성은 낮고 크게 오를 것”</strong>에 거는 상품입니다. 지금은
+둘 다 반대 방향입니다. 그래서 변동성이 높을 때 비중을 줄이는 규칙이
+맞습니다(추론).</li>
+</ul>
+<h2 id="주가-흐름-quant-research">4. 주가 흐름 (Quant Research)</h2>
+<h3 id="기간별-수익률-yahoo-일봉">기간별 수익률 (%, Yahoo 일봉)</h3>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>1주</th>
+<th>1개월</th>
+<th>3개월</th>
+<th>6개월</th>
+<th>1년</th>
+<th>연초 대비</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QLD</td>
+<td>-4.6</td>
+<td>-15.5</td>
+<td>-21.6</td>
+<td>-26.0</td>
+<td>-6.2</td>
+<td>-1.8</td>
+</tr>
+<tr class="even">
+<td>QQQ</td>
+<td>-2.1</td>
+<td>-7.2</td>
+<td>-9.7</td>
+<td>-11.2</td>
+<td>+2.1</td>
+<td>+4.3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="위험-지표-2025-12-10-2026-12-11">위험 지표 (2025-12-10 ~
+2026-12-11)</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>지표</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>변동성 1년 / 20일</td>
+<td>47.3% / <strong>79.3%</strong></td>
+</tr>
+<tr class="even">
+<td>최대 낙폭</td>
+<td><strong>-37.0%</strong> (2026-10-06 고점 → 11-20 저점), 미회복</td>
+</tr>
+<tr class="odd">
+<td>하루 VaR 95% / ES 95%</td>
+<td>-4.4% / -7.0%</td>
+</tr>
+<tr class="even">
+<td>QQQ 대비 베타 / 상관</td>
+<td>1.98 / 1.00 (설계대로)</td>
+</tr>
+<tr class="odd">
+<td>가장 큰 하루 변동</td>
+<td>11/23 +13.2%, 11/5 -12.7%, 11/20 -10.9%, 6/5 -9.6%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="기술-지표-1211">기술 지표 (12/11)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>지표</th>
+<th>값</th>
+<th>읽는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>50일선 / 200일선</td>
+<td>81.97 / 83.91</td>
+<td>종가가 둘 다 크게 아래(-15.7% / -17.6%)</td>
+</tr>
+<tr class="even">
+<td>교차</td>
+<td>10/30 200일선 이탈, <strong>12/8 데드크로스</strong></td>
+<td>하락 추세 확인</td>
+</tr>
+<tr class="odd">
+<td>ADX(14)</td>
+<td><strong>28.2</strong> (+DI 19.2 / -DI 33.0)</td>
+<td>추세 강도 25 이상, 방향은 하락</td>
+</tr>
+<tr class="even">
+<td>RSI(14)</td>
+<td>41.6</td>
+<td>약세지만 과매도는 아님(11/5·11/20에 26대)</td>
+</tr>
+<tr class="odd">
+<td>MACD 히스토그램</td>
+<td>+0.22</td>
+<td>하락 속도는 조금 줄어드는 중</td>
+</tr>
+<tr class="even">
+<td>볼린저(20일)</td>
+<td>65.0 / 72.1 / 79.2</td>
+<td>중간선 아래</td>
+</tr>
+<tr class="odd">
+<td>ATR(14)</td>
+<td>$3.93 (5.7%)</td>
+<td>하루 평균 5.7% 움직임</td>
+</tr>
+<tr class="even">
+<td>52주 고/저</td>
+<td>100.77 (10/6) / 57.16 (3/30)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>TSLA와 다른 점:</strong> TSLA는 추세 강도가 약했지만(ADX
+16), QLD는 <strong>추세가 분명한 하락</strong>입니다(ADX 28). 이 점에서
+추세 규칙(200일선 아래면 비중 절반)이 지금 작동하는 게 맞습니다.</li>
+</ul>
+<h2 id="거시-환경-macro-strategy">5. 거시 환경 (Macro Strategy)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>지표</th>
+<th>값 (12/11)</th>
+<th>QLD에 닿는 경로</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>시장 국면 점수</td>
+<td><strong>2/3</strong> (S&amp;P 200일선 -4.2%, 금리차 +0.63%p, VIX
+23.2)</td>
+<td>중립 → 현금 30~50%. QLD는 2배라 더 보수적으로</td>
+</tr>
+<tr class="even">
+<td>단기금리</td>
+<td>3개월물 4.25%, 연준 4.00~4.25%(12/9 인상), 2027년 2회 추가 시사</td>
+<td><strong>보유 비용과 직결</strong>: 금리가 오르면 2배를 유지하는
+비용도 오름. 동시에 현금 비중은 이자를 더 받음</td>
+</tr>
+<tr class="odd">
+<td>10년물</td>
+<td>4.88%</td>
+<td>먼 미래 이익에 기대는 기술주 가치평가에 부담</td>
+</tr>
+<tr class="even">
+<td>AI 투자 심리</td>
+<td>12/10 AI 인프라 매도(나스닥 -3.3%), 엔비디아 회계 경고, 12/14 오라클
+실적</td>
+<td>상위 종목 쏠림 → AI 뉴스 하나에 QLD가 하루 ±6~13%</td>
+</tr>
+<tr class="odd">
+<td>정책</td>
+<td>셧다운 회피(3/19까지)</td>
+<td>3월에 같은 위험 재발</td>
+</tr>
+</tbody>
+</table>
+<h2 id="위험과-시나리오-risk-analysis">6. 위험과 시나리오 (Risk
+Analysis)</h2>
+<h3 id="시나리오-12개월-나스닥100-경로별-qld-근사치-계산추론">시나리오
+(12개월, 나스닥100 경로별 QLD 근사치, 계산·추론)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>약세</th>
+<th>기본</th>
+<th>강세</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>나스닥100</td>
+<td>-20% (변동성 35%+)</td>
+<td>+5~8% (변동성 25%)</td>
+<td>+25% (변동성 20%)</td>
+</tr>
+<tr class="even">
+<td>QLD 가격 범위</td>
+<td><strong>$35~45</strong> (-35~-50%)</td>
+<td><strong>$66~72</strong> (-5~+4%)</td>
+<td><strong>$95~105</strong> (+40~+50%)</td>
+</tr>
+<tr class="odd">
+<td>동인</td>
+<td>AI 투자 자금조달 우려 확산, 연준 추가 인상, 경기 둔화</td>
+<td>운용사 컨센서스(미국 주식 연 5~8%), 금리 고점 근처 유지</td>
+<td>AI 실적 재확인(오라클·엔비디아), 연준 인상 종료, 변동성 축소</td>
+</tr>
+<tr class="even">
+<td>조기 신호</td>
+<td>나스닥100이 11/20 저점 아래로, VIX 30 이상</td>
+<td>200일선 근처 횡보, 변동성 40~50%</td>
+<td>나스닥100이 200일선 <strong>29,044</strong>(+3%) 위로 회복, 20일
+변동성 40% 이하</td>
+</tr>
+<tr class="odd">
+<td>규칙의 반응</td>
+<td>변동성↑ → 목표 10%까지 축소</td>
+<td>20~30%</td>
+<td>목표 60% 이상으로 확대</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>비대칭(추론):</strong> 2배 상품은 하락 시 손실이 복리로
+커지고(-50%면 원금 회복에 +100% 필요), 횡보만 해도 녹습니다. 오를 때
+이익은 변동성이 낮을 때에만 온전히 2배가 됩니다. 그래서 상승 신호(추세
+회복 + 변동성 하락)가 <strong>확인된 뒤</strong> 비중을 늘리는 규칙이
+위험 대비 유리합니다.</li>
+</ul>
+<h3 id="주요-위험">주요 위험</h3>
+<ol type="1">
+<li><strong>경로 위험:</strong> 하루 -10% 이상이 최근 1년에 2번(11/5,
+11/20). 하루 -50%면 상품 가치가 사실상 0이 되는 구조(1987년 같은 날 -30%
+사례가 합성 데이터에 있음).</li>
+<li><strong>보유 비용:</strong> 연 약 5%. 금리가 오르면 더 커짐.</li>
+<li><strong>쏠림:</strong> 상위 10개 45%. 엔비디아(회계 경고),
+테슬라(Underweight 의견) 같은 종목 이슈가 지수 전체에 번짐.</li>
+<li><strong>상품 위험:</strong> 보수 면제가 끝나면 비용이 0.96%로 오를
+수 있음. 극단적 상황에서는 스왑 거래 상대방 위험.</li>
+<li><strong>실전 제도:</strong> 국내에서 해외 레버리지 ETF를 사려면 사전
+교육·기본 예탁금 요건이 있을 수 있음. 해외주식 양도세 22%(연 250만원
+공제) — 실전 전 재확인.</li>
+</ol>
+<h2 id="반대-논리-검증-thesis-review">7. 반대 논리 검증 (Thesis
+review)</h2>
+<ul>
+<li><strong>가장 강한 반론(강세 쪽):</strong>
+<ul>
+<li>1985~2026년 데이터로 QLD를 계속 들고 있었다면 연 17.3%로,
+QQQ(14.6%)보다 나았습니다.</li>
+<li>지금처럼 고점 대비 -37%인 때가 오히려 사기 좋은 시점일 수 있습니다.
+나스닥은 큰 하락 뒤 평균적으로 회복해 왔습니다.</li>
+<li><em>인정:</em> 장기 평균으로는 QLD가 이겼고, 저점에서 비중이 낮으면
+반등을 놓칩니다.</li>
+<li><em>답변:</em> 그 장기 평균에는 <strong>-98.8% 구간(닷컴, 원금 회복
+20년)</strong>이 들어 있습니다. 그리고 그 기간 나스닥 평균 수익 17.5%는
+지금 운용사들의 전망(5~8%)보다 훨씬 높습니다. 기대 수익이 낮을 때는
+2배의 장점이 사라집니다. 반등을 놓칠 위험은 규칙에 이미 반영돼
+있습니다(추세 회복과 변동성 하락이 확인되면 자동으로 비중 확대).</li>
+<li><em>증거로 결론 못 내는 점:</em> 바닥이 어디인지. 과거 -10% 이상
+조정 뒤 1년 수익은 평균적으로 좋았지만(1950~ S&amp;P), 하락이 이어진
+경우도 있었습니다.</li>
+</ul></li>
+<li><strong>사전 부검 — “1년 뒤 이 의견이 틀렸다면?”:</strong> 12월이
+바닥이었고, 1~2월에 AI 실적이 확인되면서 나스닥이 빠르게 반등한
+경우입니다. 이때 QLD는 +40% 이상 오르는데, 우리는 20%만 들고 있어 덜
+법니다. 그래도 규칙상 추세가 회복되면(나스닥100 29,044 이상) 비중이
+올라가므로 반등의 뒷부분은 따라갑니다.</li>
+<li><strong>시장 의견과의 차이:</strong> 레버리지 ETF에는 애널리스트
+의견이 없습니다. 대신 “많이 빠졌으니 2배로 반등을 노리자”는 개인 투자자
+쪽 흐름과 비교하면, 우리 판단은 더 보수적입니다. 근거는 비용 5%, 높은
+변동성, 낮은 기대 수익입니다.</li>
+</ul>
+<h2 id="결론과-운용-적용">8. 결론과 운용 적용</h2>
+<ul>
+<li><strong>의견: Underweight, 12개월. 규칙 I’의 목표 비중 20%를
+유지합니다.</strong> <code>analysis/decisions.csv</code>에 기록했고,
+2027-12에 QQQ 대비로 채점합니다.
+<ul>
+<li>비중을 낮게 들고 가서 QQQ보다 덜 손해 보면 맞은 것입니다.</li>
+</ul></li>
+<li><strong>비중이 바뀌는 조건(매주 금요일 종가로 계산):</strong>
+<ul>
+<li><strong>확대:</strong> 나스닥100이 200일선 위 3%(약
+<strong>29,044</strong>)를 넘으면 추세 조정이 풀립니다. 20일 변동성이
+40% 이하로 내려가면 목표 비중이 60% 이상이 됩니다.</li>
+<li><strong>축소:</strong> 변동성이 100% 이상으로 뛰면 목표가 10%가
+됩니다.</li>
+<li><strong>차이 15%p 이내면 매매하지 않습니다</strong>(비용 절약).</li>
+</ul></li>
+<li><strong>이번 분석에서 새로 얻은 점:</strong> 보유 비용 연 약
+5%(이상적 2배 대비, 금리 4%대)는 운용 계획 PDF에 명시되지 않았습니다.
+그래서 <code>knowledge/qld_plan.md</code>에 추가하고, <strong>현금
+비중에는 MMF·단기국채로 이자(약 4%)를 받는다</strong>는 점을 다시
+강조합니다. 현금 80%의 이자가 QLD 비용을 상당 부분 메웁니다.</li>
+<li><strong>빠진 것:</strong> QLD의 정확한 스왑 계약·거래 상대방
+목록(ProShares 사이트 접속 불가로 미확인), 12월 기준 나스닥100 구성
+비중(6월 기준 사용).</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li>가격·금리·VIX: Yahoo Finance 일봉(비공식 API). 계산:
+<code>analysis/analyze.py QLD --benchmark QQQ</code>,
+<code>history/qld_signal.py</code>, <code>history/regime.py</code>,
+<code>history/qld_study_results.md</code></li>
+<li>상품 정보: <a
+href="https://www.proshares.com/our-etfs/leveraged-and-inverse/qld">ProShares
+QLD</a> · <a
+href="https://www.proshares.com/globalassets/proshares/fact-sheet/prosharesfactsheetQLD.pdf">ProShares
+팩트시트</a> · <a href="https://finance.yahoo.com/quote/qld">Yahoo
+QLD</a></li>
+<li>지수 구성: <a
+href="https://www.nasdaq.com/articles/global-indexes/broadening-nasdaq-100-with-equal-weighting">Nasdaq
+– 동일가중으로 쏠림 줄이기</a> · <a
+href="https://www.nasdaq.com/articles/all-about-index-concentration">Nasdaq
+– 지수 쏠림</a></li>
+<li>기대 수익 전망: <code>research/outlook-2026-2027.pdf</code>(뱅가드
+2027 전망: 미국 주식 3~5년 연 5~8%)</li>
+<li>분석 틀: TradingAgents(Tauric Research, Apache-2.0) full-analysis,
+risk-assessment, scenario-analysis</li>
+</ul>
+</body>
+</html>
