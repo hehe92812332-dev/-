@@ -1,10 +1,19 @@
 {
   "start_date": "2026-12-07",
   "starting_capital": 500.0,
-  "cash": 487.3029,
-  "positions": [],
+  "cash": 437.3028,
+  "positions": [
+    {
+      "symbol": "SPY",
+      "shares": 0.071215,
+      "avg_price": 702.101,
+      "opened": "2026-12-14T12:27:27-05:00",
+      "stop_price": 645.9329,
+      "take_price": 786.3531
+    }
+  ],
   "realized_pnl": -12.697,
-  "trade_count": 6,
+  "trade_count": 7,
   "execution_mode": "tickbot: 초 단위 현재가로 가상 체결",
   "pending_orders_location": "rules.json (대기 주문·조건부 진입·손절/익절 조정은 rules.json에 있음)",
   "traded_today": {
@@ -22,8 +31,9 @@
       "XOM:sell"
     ],
     "2026-12-14": [
-      "JPM:sell"
+      "JPM:sell",
+      "SPY:buy"
     ]
   },
-  "fees_paid": 1.4844
+  "fees_paid": 1.6091
 }

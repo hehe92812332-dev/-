@@ -16,3 +16,14 @@ log
 "2026-12-14 12:25:35 tickbot 시작 (간격 1.0s, simulate=False)"
 "2026-12-14 12:25:36 체결 sell JPM 0.162356주 @ 294.4777 (시세 294.625, 수수료 $0.12) — 손절선 295.6464 도달 (실현손익 수수료 포함 -2.46$)"
 2026-12-14 12:25:42 뉴스 수집 시작 (피드 16개 성공)
+"2026-12-14 12:27:27 체결 buy SPY 0.071215주 @ 700.35 (시세 700.0, 수수료 $0.12) — D5-C2 갱신 — 분할매수 1차(📚5). S&P 종가 7,066은 고점 대비 -9.6%, SPY 700 ≈ -10.3%. 1950~ 데이터: 고점 대비 -10% 이하 매수 시 1년 후 평균 +11.1%(79% 플러스). 셧다운 회피(상원 85-14)로 정책 위험 1개 해소. 2·3차(SPY≈664, ≈625)는 계획만. 위험: 오라클 실적(12/14 장 후)발 AI 자금조달 우려, 연준 추가 인상, 200일선 아래."
+2026-12-14 12:30:50 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-14 12:30:59 뉴스 수집 실패 google:MACRO: HTTP Error 503: Service Unavailable
+2026-12-14 12:41:23 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-14 12:41:23 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-14 12:41:24 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-14 12:41:24 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-14 12:51:55 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-14 12:51:59 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-14 13:02:35 뉴스 수집 실패 google:MACRO: The read operation timed out
+2026-12-14 13:13:08 뉴스 수집 실패 google:MACRO: The read operation timed out
