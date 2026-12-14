@@ -1,20 +1,10 @@
 {
   "start_date": "2026-12-07",
   "starting_capital": 500.0,
-  "cash": 439.6122,
-  "positions": [
-    {
-      "symbol": "JPM",
-      "shares": 0.162356,
-      "avg_price": 308.8889,
-      "opened": "2026-12-08T10:49:45-05:00",
-      "stop_price": 295.6464,
-      "take_price": 332.6022,
-      "cost_adjusted": "2026-12-10 소급: 수수료 0.25%+슬리피지 0.05% 평단 반영"
-    }
-  ],
-  "realized_pnl": -10.2378,
-  "trade_count": 5,
+  "cash": 487.3029,
+  "positions": [],
+  "realized_pnl": -12.697,
+  "trade_count": 6,
   "execution_mode": "tickbot: 초 단위 현재가로 가상 체결",
   "pending_orders_location": "rules.json (대기 주문·조건부 진입·손절/익절 조정은 rules.json에 있음)",
   "traded_today": {
@@ -30,7 +20,10 @@
     ],
     "2026-12-11": [
       "XOM:sell"
+    ],
+    "2026-12-14": [
+      "JPM:sell"
     ]
   },
-  "fees_paid": 1.3649
+  "fees_paid": 1.4844
 }
