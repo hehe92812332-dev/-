@@ -11,3 +11,4 @@ log
 2026-12-15 12:36:00 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
 2026-12-15 12:41:10 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
 2026-12-15 12:46:30 거시 위험 뉴스 → 15분 신규 매수 보류: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January - Yahoo Finance
+"2026-12-15 15:25:35 tickbot 시작 (간격 1.0s, simulate=False)"
