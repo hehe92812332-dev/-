@@ -15,3 +15,7 @@ log
 2026-12-16 11:21:20 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
 "2026-12-16 12:25:27 tickbot 시작 (간격 1.0s, simulate=False)"
 2026-12-16 12:25:34 뉴스 수집 시작 (피드 15개 성공)
+2026-12-16 12:35:59 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-16 13:07:47 뉴스 수집 실패 fed:MACRO: HTTP Error 404: Not Found
+2026-12-16 13:12:56 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
+2026-12-16 13:12:57 뉴스 수집 실패 google:MACRO: HTTP Error 429: Too Many Requests
